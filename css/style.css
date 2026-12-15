@@ -241,3 +241,37 @@ html.km .item .txt{line-height:1.75}
 .sheet .pill{margin-top:20px;width:100%;min-height:50px;font-size:16px}
 #toast{position:absolute;left:24px;right:24px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:30;background:#2b3440;color:#fff;padding:12px 16px;border-radius:12px;font-size:13.5px;line-height:1.6;opacity:0;transform:translateY(8px);pointer-events:none;transition:.25s}
 #toast.show{opacity:1;transform:none}
+
+/* Khmer: small UI text a touch larger so the marks stay legible */
+html.km .navb button{font-size:12px}
+html.km .label-caps{font-size:13px}
+html.km .item .meta,html.km .counter span,html.km .case .h small,html.km .lang-row small{font-size:12.5px}
+html.km .chips span,html.km .item .row button,html.km .item .row span{font-size:13.5px}
+html.km .helpline{font-size:14px;line-height:1.6}
+
+/* terms screen: box flexes so the button never collides with the checkbox */
+.l3 .terms-box{flex:1 1 auto;height:auto;min-height:96px;max-height:300px}
+.l3 .agree,.l3 .err{flex:none}
+.l3 .act{position:static;margin:14px 24px calc(78px + env(safe-area-inset-bottom));flex:none}
+
+/* short phones (e.g. 360x640) */
+@container (max-height:760px){
+  .slide h1{margin-top:10cqh;font-size:30px}
+  html.km .slide h1{font-size:27px}
+  .slide p.body{margin-top:14px}
+  .trust{margin-top:7cqh}
+  .trust img{width:42px;height:42px;margin-bottom:8px}
+  .trust h2{font-size:25px;margin-top:10px}
+  html.km .trust h2{font-size:23px}
+  .trust .vals{margin-top:12px;font-size:12px;line-height:1.7}
+  .card{margin-top:10px;padding:14px 16px}
+  .card p{font-size:13.5px;line-height:1.5}
+  html.km .card p{font-size:12px;line-height:1.65}
+  .card .org{margin-top:8px}
+  .steps{margin-top:26px}
+  .login .logo{margin-top:20px}
+  .login .logo img{width:52px;height:52px}
+  .note{margin-top:20px}
+  .cta{bottom:calc(24px + env(safe-area-inset-bottom))}
+  .ob-actions{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+}

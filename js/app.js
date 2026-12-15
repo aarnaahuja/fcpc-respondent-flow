@@ -91,6 +91,16 @@ function language() {
     '<div class="foot"><button class="pill" data-go="intro/1">' + t("common.continue") + "</button></div></section>";
 }
 
+function trustTitle() {
+  const s = t("intro.trustTitle");
+  if (lang !== "km") return s;
+  const w = s.split(" ");
+  return w.slice(0, 2).join(" ") + "<br>" + w.slice(2).join(" ");
+}
+function trustValues() {
+  const it = t("intro.trustValues").split(" · ");
+  return [it.slice(0, 2), it.slice(2, 4), it.slice(4)].map((x) => x.join(" · ")).join("<br>");
+}
 function intro(n) {
   const back = '<button class="back" data-go="' + (n === 1 ? "language" : "intro/" + (n - 1)) + '" aria-label="' + t("common.back") + '">' + svgBack + "</button>";
   const logo = '<div class="logo-top"><img src="assets/img/fcpc-logo.png" alt=""><span>FCPC</span></div>';
@@ -101,7 +111,7 @@ function intro(n) {
     return '<section class="screen slide">' + back + logo + "<h1>" + t("intro.helpTitle") + '</h1><p class="body">' + t("intro.helpBody") + '</p><div class="photo" style="background-image:url(assets/img/02-how-fcpc-helps-tinted.jpg)"></div>' + next() + "</section>";
   if (n === 3)
     return '<section class="screen slide trust-s">' + back + '<div class="full" style="background-image:url(assets/img/03-trust-tinted.jpg)"></div>' +
-      '<div class="trust"><img src="assets/img/fcpc-logo.png" alt=""><div class="kicker">' + (lang === "km" ? t("org.name") : "Financial Consumer<br>Protection Center") + "</div><h2>" + t("intro.trustTitle") + '</h2><div class="vals">' + t("intro.trustValues") + "</div></div>" +
+      '<div class="trust"><img src="assets/img/fcpc-logo.png" alt=""><div class="kicker">' + (lang === "km" ? t("org.name") : "Financial Consumer<br>Protection Center") + "</div><h2>" + trustTitle() + '</h2><div class="vals">' + trustValues() + "</div></div>" +
       '<div class="card"><p>' + t("intro.trustCard") + '</p><div class="org">' + t("org.city") + "</div></div>" + next(true) + "</section>";
   const steps = [["scale", 1], ["doc", 2], ["bank", 3]].map(([i, k]) => '<div class="step"><div class="ic">' + ic[i] + "</div><div><b>" + t("intro.step" + k + "a") + "</b><span>" + t("intro.step" + k + "b") + "</span></div></div>").join("");
   return '<section class="screen slide">' + back + logo + "<h1>" + t("intro.stepsTitle") + '</h1><div class="steps">' + steps + '</div><div class="photo" style="height:45cqh;background-image:url(assets/img/04-next-steps-tinted.jpg)"></div>' + next() + "</section>";
@@ -134,12 +144,12 @@ function login2() {
 }
 function login3() {
   const check = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  return '<section class="screen login">' + loginTop(3, "login/2") +
+  return '<section class="screen login l3">' + loginTop(3, "login/2") +
     '<h1 style="margin-top:26px">' + t("terms.title") + "</h1>" +
     '<div class="terms-box" id="terms"><p>' + t("terms.p1a") + "<b>" + t("terms.p1b") + "</b></p><p>" + t("terms.p2") + "</p><p>" + t("terms.p3") + "</p></div>" +
     '<label class="agree" style="margin-bottom:0"><input type="checkbox" id="agree"' + (S.agree ? " checked" : "") + '><span class="box">' + check + "</span><span>" + t("terms.agree1") + '<a href="https://fcpcam.org/' + (lang === "km" ? "km/" : "en/") + 'privacy/" target="_blank" rel="noopener">' + t("terms.agreeTos") + "</a>" + t("terms.agreeAnd") + '<a href="https://fcpcam.org/' + (lang === "km" ? "km/" : "en/") + 'privacy/" target="_blank" rel="noopener">' + t("terms.agreePp") + "</a></span></label>" +
     '<div class="err" id="err"></div>' +
-    '<div class="act" style="bottom:calc(92px + env(safe-area-inset-bottom))"><button class="pill" id="go3">' + t("terms.accept") + "</button></div>" + helpFoot() + "</section>";
+    '<div class="act"><button class="pill" id="go3">' + t("terms.accept") + "</button></div>" + helpFoot() + "</section>";
 }
 
 /* onboarding story */
@@ -249,7 +259,6 @@ function langToggle() {
   return '<div class="langtog"><button data-setlang="en" class="' + (lang === "en" ? "on" : "") + '">EN</button><button data-setlang="km" class="' + (lang === "km" ? "on" : "") + '">ខ្មែរ</button></div>';
 }
 function navBar(active) {
-  const mid = active === "updates" || active === "home" && false ? "updates" : "messages";
   const it = (id, label, icon, route) => '<button class="' + (active === id ? "on" : "") + '" data-nav="' + route + '">' + ic[icon] + "<span>" + label + "</span></button>";
   return '<nav class="navb">' + it("home", t("nav.cases"), "folder", "home") + (active === "updates" ? it("updates", t("nav.updates"), "bell2", "updates") : it("messages", t("nav.messages"), "chat", "messages")) + it("help", t("nav.help"), "help", "help") + "</nav>";
 }
@@ -322,7 +331,7 @@ function bind(route) {
   if (route === "login/1") {
     const inp = $screen.querySelector("#phone"), err = $screen.querySelector("#err");
     const submit = () => {
-      if (inp.value.replace(/\D/g, "").length < 8) { err.textContent = t("login.phoneError"); return; }
+      // Prototype: no phone number needed, Continue always moves on.
       S.phone = inp.value; go("login/2");
     };
     $screen.querySelector("#go1").onclick = submit;
@@ -337,7 +346,7 @@ function bind(route) {
       b.onkeydown = (e) => { if (e.key === "Backspace" && !b.value && boxes[i - 1]) boxes[i - 1].focus(); if (e.key === "Enter") verify(); };
       b.onpaste = (e) => { const d = (e.clipboardData.getData("text") || "").replace(/\D/g, "").slice(0, 6); if (!d) return; e.preventDefault(); [...d].forEach((c, j) => boxes[j] && (boxes[j].value = c)); boxes[Math.min(d.length, 5)].focus(); };
     });
-    const verify = () => { if (boxes.some((b) => !b.value)) { err.textContent = t("otp.error"); return; } go("login/3"); }; // demo: any 6 digits
+    const verify = () => { go("login/3"); }; // prototype: no OTP needed
     $screen.querySelector("#go2").onclick = verify;
     let left = 42;
     const cd = $screen.querySelector("#cd"), rs = $screen.querySelector("#resend");
