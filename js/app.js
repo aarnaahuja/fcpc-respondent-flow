@@ -128,7 +128,7 @@ function login1() {
     '<div class="note"><h2>🔔 ' + t("login.title") + "</h2><p>" + t("login.sub") + "</p></div>" +
     "<label for=\"phone\">" + t("login.label") + "</label>" +
     '<div class="field"><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+855 XX XXX XXX" value="' + esc(S.phone) + '"></div><div class="err" id="err"></div>' +
-    '<div class="act" style="bottom:184px"><button class="pill" id="go1">' + t("common.continue") + "</button></div>" + helpFoot() + "</section>";
+    '<div class="act"><button class="pill" id="go1">' + t("common.continue") + "</button></div>" + helpFoot() + "</section>";
 }
 function maskPhone() {
   const d = S.phone.replace(/\D/g, "");
@@ -140,7 +140,7 @@ function login2() {
     "<h1>" + t("otp.title") + '</h1><p class="lead">' + t("otp.sent", { mask: '<span dir="ltr" style="white-space:nowrap">' + maskPhone() + "</span>" }) + "</p>" +
     '<div class="otp">' + boxes + '</div><div class="err" id="err" style="text-align:center"></div>' +
     '<div class="otp-help"><div>' + t("otp.noCode") + ' <button class="lnk" id="resend" disabled>' + t("otp.resend") + '</button> <span id="cd"></span></div><a class="alt">' + t("otp.alt") + "</a></div>" +
-    '<div class="act" style="bottom:184px"><button class="pill" id="go2">' + t("otp.verify") + "</button></div>" + helpFoot() + "</section>";
+    '<div class="act"><button class="pill" id="go2">' + t("otp.verify") + "</button></div>" + helpFoot() + "</section>";
 }
 function login3() {
   const check = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';

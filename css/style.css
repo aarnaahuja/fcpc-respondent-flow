@@ -128,7 +128,7 @@ html.km .note p{line-height:1.75;font-size:14.5px}
 .field input{border:0;outline:0;width:100%;font-size:17px;letter-spacing:.04em;background:none}
 .field input::placeholder{color:#b3b6ba}
 .err{margin:10px 24px 0;font-size:13.5px;color:#c0392b;min-height:0}
-.login .act{position:absolute;left:24px;right:24px;display:flex}
+.login .act{display:flex;margin:auto 24px 184px;padding-top:16px;flex:none}
 .otp{display:flex;gap:10px;justify-content:center;margin:30px 24px 0}
 .otp input{width:100%;max-width:52px;height:58px;text-align:center;font-size:22px;font-weight:500;border:1px solid #e3e6ea;border-radius:14px;background:#fafafa;outline:0;transition:border-color .2s}
 .otp input:focus{border-color:var(--blue);background:#fff}
@@ -270,6 +270,7 @@ html.km .helpline{font-size:14px;line-height:1.6}
   .card .org{margin-top:8px}
   .steps{margin-top:26px}
   .login .logo{margin-top:20px}
+  .login .act{margin-bottom:120px}
   .login .logo img{width:52px;height:52px}
   .note{margin-top:20px}
   .cta{bottom:calc(24px + env(safe-area-inset-bottom))}
